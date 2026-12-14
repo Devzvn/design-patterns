@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../site';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title={`页面还在整理 — ${site.name}`} description="这篇笔记还没放出来。">
+  <Header />
+  <main class="max-w-6xl mx-auto px-6">
+    <section class="py-24 max-w-xl">
+      <p class="font-mono text-xs tracking-[0.2em] text-gold uppercase">Coming soon</p>
+      <h1 class="mt-4 text-3xl font-bold font-sans">这篇还在整理中</h1>
+      <p class="mt-4 text-ink-muted leading-relaxed">
+        目录里标着「即将发布」的篇目，正文还没放出来。可以先回目录读已经发布的篇目，其余内容会按 EP 编号陆续补齐。
+      </p>
+      <a
+        href={`${base}#notes`}
+        class="inline-block mt-8 px-5 py-2.5 rounded-md bg-ink text-paper text-sm font-medium hover:bg-ink-light transition-colors"
+      >
+        返回目录
+      </a>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

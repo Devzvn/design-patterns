@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:800px;height:600px;overflow:hidden;background:#fff;
+       font-family:'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif;color:#1f2328}
+  .canvas{position:relative;width:800px;height:600px}
+  svg.lines{position:absolute;inset:0;width:800px;height:600px}
+  .cls{position:absolute;background:#fff;border:1.6px solid #7ba7dd;border-radius:5px;
+       box-shadow:0 1px 3px rgba(15,23,42,.07);overflow:hidden;z-index:2}
+  .hd{background:#e8effb;padding:9px 10px 10px;text-align:center;border-bottom:1.6px solid #7ba7dd}
+  .hd .st{display:block;font-size:10.5px;color:#587ea8;letter-spacing:1px;margin-bottom:3px}
+  .hd .nm{font-size:16.5px;font-weight:600;color:#17334f}
+  .hd .nm.it{font-style:italic}
+  .sec{border-top:1.6px solid #7ba7dd}
+  .op{display:flex;justify-content:space-between;align-items:center;gap:10px;
+      padding:4.5px 12px;font-family:Consolas,'Cascadia Mono',monospace;font-size:13px;
+      color:#243b53;white-space:nowrap}
+  .op.it{font-style:italic;color:#3f5d7d}
+  .pill{font-family:'Microsoft YaHei UI',sans-serif;font-size:10px;line-height:1;padding:3px 6px;
+        border-radius:3px;letter-spacing:.5px;flex:0 0 auto}
+  .p-final{background:#fde8d7;color:#b45309}
+  .p-abs{background:#eae4f6;color:#6b46c1}
+  .p-def{background:#e4f0e8;color:#2f7d51}
+  .lab{position:absolute;font-size:12.5px;color:#64748b;white-space:nowrap;z-index:3}
+  .legend{position:absolute;left:44px;top:512px;font-size:12px;color:#64748b;line-height:2.0}
+  .legend .k{display:inline-block;width:34px;vertical-align:middle}
+</style></head>
+<body><div class="canvas">
+<svg class="lines" id="svg"></svg>
+
+<div class="cls" id="cli" style="left:44px;top:288px;width:150px">
+  <div class="hd" style="padding:7px 10px 8px"><span class="nm" style="font-size:15px">Client</span></div>
+  <div class="op" style="justify-content:flex-start">+ main() : void</div>
+</div>
+
+<div class="cls" id="abs" style="left:250px;top:44px;width:340px">
+  <div class="hd"><span class="st">«abstract»</span><span class="nm it">AbstractClass</span></div>
+  <div class="op"><span>+ templateMethod() : void</span><span class="pill p-final">final</span></div>
+  <div class="sec"></div>
+  <div class="op it"><span>+ primitiveOperation1() : void</span><span class="pill p-abs">abstract</span></div>
+  <div class="op it"><span>+ primitiveOperation2() : void</span><span class="pill p-abs">abstract</span></div>
+  <div class="op it"><span>+ primitiveOperation3() : void</span><span class="pill p-abs">abstract</span></div>
+  <div class="sec"></div>
+  <div class="op"><span># hook() : boolean</span><span class="pill p-def">默认实现</span></div>
+</div>
+
+<div class="cls" id="con" style="left:290px;top:368px;width:258px">
+  <div class="hd" style="padding:7px 10px 8px"><span class="nm" style="font-size:15px">ConcreteClass</span></div>
+  <div class="op"><span>+ primitiveOperation1() : void</span></div>
+  <div class="op"><span>+ primitiveOperation2() : void</span></div>
+  <div class="op"><span>+ primitiveOperation3() : void</span></div>
+</div>
+
+<div class="lab" id="l-gen">泛化（继承）</div>
+<div class="lab" id="l-dep">只依赖抽象</div>
+
+<div class="legend">
+  <div><span class="k"><svg width="30" height="12"><line x1="1" y1="6" x2="20" y2="6" stroke="#3b6fb6" stroke-width="1.6"/><path d="M18,1 L27,6 L18,11 z" fill="#fff" stroke="#3b6fb6" stroke-width="1.6"/></svg></span>泛化：子类继承父类，逐个实现原语操作</div>
+  <div><span class="k"><svg width="30" height="12"><line x1="1" y1="6" x2="21" y2="6" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="5 3"/><path d="M20,1.5 L28,6 L20,10.5" fill="none" stroke="#8a94a6" stroke-width="1.5"/></svg></span>依赖：客户端只调 templateMethod()，不持有具体子类</div>
+</div>
+</div>
+
+<script>
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.getElementById('svg');
+  const r=id=>document.getElementById(id).getBoundingClientRect();
+  const defs=document.createElementNS(NS,'defs');
+  defs.innerHTML=
+    '<marker id="tri" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto">'
+    +'<path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#3b6fb6" stroke-width="1.6"/></marker>'
+    +'<marker id="open" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">'
+    +'<path d="M0,1 L11,6 L0,11" fill="none" stroke="#8a94a6" stroke-width="1.6"/></marker>';
+  svg.appendChild(defs);
+
+  const abs=r('abs'), con=r('con'), cli=r('cli');
+
+  // 泛化：ConcreteClass 顶边中心 -> AbstractClass 底边中心（尖端贴边）
+  const gx = con.left+con.width/2, gx2 = abs.left+abs.width/2;
+  const gen=document.createElementNS(NS,'line');
+  gen.setAttribute('x1',gx); gen.setAttribute('y1',con.top-1);
+  gen.setAttribute('x2',gx2); gen.setAttribute('y2',abs.bottom+1);
+  gen.setAttribute('stroke','#3b6fb6'); gen.setAttribute('stroke-width','1.6');
+  gen.setAttribute('marker-end','url(#tri)');
+  svg.appendChild(gen);
+
+  // 依赖：Client 右边 -> AbstractClass 左边（曲线，箭头水平指向框）
+  const x1=cli.right+1, y1=cli.top+cli.height*0.35;
+  const x2=abs.left-4, y2=abs.top+abs.height*0.55;
+  const mx=x1+(x2-x1)*0.55;
+  const dep=document.createElementNS(NS,'path');
+  dep.setAttribute('d',`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+  dep.setAttribute('fill','none');
+  dep.setAttribute('stroke','#8a94a6');
+  dep.setAttribute('stroke-width','1.5');
+  dep.setAttribute('stroke-dasharray','6 4');
+  dep.setAttribute('marker-end','url(#open)');
+  svg.appendChild(dep);
+
+  // 标签跟随线条
+  const lg=document.getElementById('l-gen');
+  lg.style.left=(Math.max(gx,gx2)+12)+'px';
+  lg.style.top=((con.top+abs.bottom)/2-8)+'px';
+  const ld=document.getElementById('l-dep');
+  ld.style.left=(cli.left)+'px';
+  ld.style.top=(cli.top-26)+'px';
+})();
+</script>
+</body></html>

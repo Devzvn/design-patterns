@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:#fff}</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470">
+  <defs>
+    <marker id="tri" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto">
+      <path d="M1,1 L12,6.5 L1,12 z" fill="#fff" stroke="#3b6fb6" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" fill="#fff"/>
+  <g font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="24" y="28" text-anchor="start" style="font-size:14px;fill:#1b3a5c;font-weight:600">重构后：1 个胖接口 → 3 个瘦接口，客户端各连一根线</text>
+    <rect x="30" y="58" width="200" height="62" rx="6" fill="#fff" stroke="#7ba7dd" stroke-width="1.6"/>
+    <path d="M30,64 L30,64 L36,58 L224,58 Q230,64 230,64 L230,92 L30,92 Z" fill="#e8effb" stroke="none"/>
+    <line x1="30" y1="92" x2="230" y2="92" stroke="#7ba7dd" stroke-width="1.3"/>
+    <text x="130.0" y="80" text-anchor="middle" style="font-size:15.5px;fill:#17334f;font-weight:600">ClientA</text>
+    <text x="42" y="108" text-anchor="start" style="font-size:12.2px;fill:#3f5d7d;font-family:Consolas,'Cascadia Mono',monospace">+ operatorA() : void</text> <rect x="30" y="166" width="200" height="62" rx="6" fill="#fff" stroke="#7ba7dd" stroke-width="1.6"/>
+    <path d="M30,172 L30,172 L36,166 L224,166 Q230,172 230,172 L230,200 L30,200 Z" fill="#e8effb" stroke="none"/>
+    <line x1="30" y1="200" x2="230" y2="200" stroke="#7ba7dd" stroke-width="1.3"/>
+    <text x="130.0" y="188" text-anchor="middle" style="font-size:15.5px;fill:#17334f;font-weight:600">ClientB</text>
+    <text x="42" y="216" text-anchor="start" style="font-size:12.2px;fill:#3f5d7d;font-family:Consolas,'Cascadia Mono',monospace">+ operatorB() : void</text> <rect x="30" y="274" width="200" height="62" rx="6" fill="#fff" stroke="#7ba7dd" stroke-width="1.6"/>
+    <path d="M30,280 L30,280 L36,274 L224,274 Q230,280 230,280 L230,308 L30,308 Z" fill="#e8effb" stroke="none"/>
+    <line x1="30" y1="308" x2="230" y2="308" stroke="#7ba7dd" stroke-width="1.3"/>
+    <text x="130.0" y="296" text-anchor="middle" style="font-size:15.5px;fill:#17334f;font-weight:600">ClientC</text>
+    <text x="42" y="324" text-anchor="start" style="font-size:12.2px;fill:#3f5d7d;font-family:Consolas,'Cascadia Mono',monospace">+ operatorC() : void</text> <rect x="560" y="58" width="300" height="62" rx="6" fill="#fff" stroke="#7ba7dd" stroke-width="1.6"/>
+    <path d="M560,64 L560,64 L566,58 L854,58 Q860,64 860,64 L860,92 L560,92 Z" fill="#e8effb" stroke="none"/>
+    <line x1="560" y1="92" x2="860" y2="92" stroke="#7ba7dd" stroke-width="1.3"/>
+    <text x="710.0" y="73" text-anchor="middle" style="font-size:10.5px;fill:#587ea8">«interface»</text>
+    <text x="710.0" y="87" text-anchor="middle" style="font-size:15.5px;fill:#17334f;font-weight:600;font-style:italic">AbstractServiceA</text>
+    <text x="572" y="108" text-anchor="start" style="font-size:12.2px;fill:#3f5d7d;font-family:Consolas,'Cascadia Mono',monospace">+ operatorA() : void</text> <rect x="560" y="166" width="300" height="62" rx="6" fill="#fff" stroke="#7ba7dd" stroke-width="1.6"/>
+    <path d="M560,172 L560,172 L566,166 L854,166 Q860,172 860,172 L860,200 L560,200 Z" fill="#e8effb" stroke="none"/>
+    <line x1="560" y1="200" x2="860" y2="200" stroke="#7ba7dd" stroke-width="1.3"/>
+    <text x="710.0" y="181" text-anchor="middle" style="font-size:10.5px;fill:#587ea8">«interface»</text>
+    <text x="710.0" y="195" text-anchor="middle" style="font-size:15.5px;fill:#17334f;font-weight:600;font-style:italic">AbstractServiceB</text>
+    <text x="572" y="216" text-anchor="start" style="font-size:12.2px;fill:#3f5d7d;font-family:Consolas,'Cascadia Mono',monospace">+ operatorB() : void</text> <rect x="560" y="274" width="300" height="62" rx="6" fill="#fff" stroke="#7ba7dd" stroke-width="1.6"/>
+    <path d="M560,280 L560,280 L566,274 L854,274 Q860,280 860,280 L860,308 L560,308 Z" fill="#e8effb" stroke="none"/>
+    <line x1="560" y1="308" x2="860" y2="308" stroke="#7ba7dd" stroke-width="1.3"/>
+    <text x="710.0" y="289" text-anchor="middle" style="font-size:10.5px;fill:#587ea8">«interface»</text>
+    <text x="710.0" y="303" text-anchor="middle" style="font-size:15.5px;fill:#17334f;font-weight:600;font-style:italic">AbstractServiceC</text>
+    <text x="572" y="324" text-anchor="start" style="font-size:12.2px;fill:#3f5d7d;font-family:Consolas,'Cascadia Mono',monospace">+ operatorC() : void</text> <path d="M230,89.0 L560,89.0" fill="none" stroke="#3b6fb6" stroke-width="1.7" marker-end="url(#tri)"/> <path d="M230,197.0 L560,197.0" fill="none" stroke="#3b6fb6" stroke-width="1.7" marker-end="url(#tri)"/> <path d="M230,305.0 L560,305.0" fill="none" stroke="#3b6fb6" stroke-width="1.7" marker-end="url(#tri)"/> <rect x="470" y="384" width="390" height="64" rx="6" fill="#fff" stroke="#7ba7dd" stroke-width="1.6"/>
+    <path d="M470,390 L470,390 L476,384 L854,384 Q860,390 860,390 L860,418 L470,418 Z" fill="#e8effb" stroke="none"/>
+    <line x1="470" y1="418" x2="860" y2="418" stroke="#7ba7dd" stroke-width="1.3"/>
+    <text x="665.0" y="406" text-anchor="middle" style="font-size:15.5px;fill:#17334f;font-weight:600">ConcreteService</text>
+    <text x="484" y="436" text-anchor="start" style="font-size:12.2px;fill:#3f5d7d;font-family:Consolas,'Cascadia Mono',monospace">+ operatorA()   + operatorB()   + operatorC()   : void</text> <path d="M530,384 L530,372 L872,372 L872,89.0 L860,89.0" fill="none" stroke="#3b6fb6" stroke-width="1.7" marker-end="url(#tri)"/> <path d="M625,384 L625,372 L881,372 L881,197.0 L860,197.0" fill="none" stroke="#3b6fb6" stroke-width="1.7" marker-end="url(#tri)"/> <path d="M720,384 L720,372 L890,372 L890,305.0 L860,305.0" fill="none" stroke="#3b6fb6" stroke-width="1.7" marker-end="url(#tri)"/>
+  </g>
+</svg>
+</body></html>

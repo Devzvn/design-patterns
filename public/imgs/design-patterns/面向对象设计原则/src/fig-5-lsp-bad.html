@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#fff}</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="470" viewBox="0 0 570 470">
+<defs>
+<marker id="open" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto"><path d="M1,1 L10,5.5 L1,10" fill="none" stroke="#8a94a6" stroke-width="1.5"/></marker>
+<marker id="tri" markerWidth="13" markerHeight="13" refX="12.2" refY="6.5" orient="auto"><path d="M1,1 L12.2,6.5 L1,12 z" fill="#fff" stroke="#3b6fb6" stroke-width="1.5"/></marker>
+</defs>
+<rect width="570" height="470" fill="#fff"/>
+<g font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">
+<text x="24" y="26" text-anchor="start" style="font-size:13.5px;fill:#1b3a5c;font-weight:600">重构前：DataOperator 两个具体字段、两个 setter</text>
+<rect x="190" y="56" width="200" height="54" rx="5" fill="#fff" stroke="#7ba7dd" stroke-width="1.6"/>
+<path d="M190,62 L190,61 L195,56 L385,56 Q390,61 390,62 L390,90 L190,90 Z" fill="#e8effb" stroke="#7ba7dd" stroke-width="1.6"/>
+<text x="290" y="75" text-anchor="middle" style="font-size:15.5px;fill:#17334f;font-weight:600">Client</text>
+<text x="201" y="104" text-anchor="start" style="font-size:12.2px;fill:#243b53;font-family:Consolas,'Cascadia Mono',monospace">+ main(args) : void</text>
+<rect x="110" y="170" width="340" height="134" rx="5" fill="#fff" stroke="#7ba7dd" stroke-width="1.6"/>
+<path d="M110,176 L110,175 L115,170 L445,170 Q450,175 450,176 L450,204 L110,204 Z" fill="#e8effb" stroke="#7ba7dd" stroke-width="1.6"/>
+<text x="280" y="189" text-anchor="middle" style="font-size:15.5px;fill:#17334f;font-weight:600">DataOperator</text>
+<text x="121" y="218" text-anchor="start" style="font-size:12.2px;fill:#243b53;font-family:Consolas,'Cascadia Mono',monospace">- cipherA : CipherA</text>
+<text x="121" y="238" text-anchor="start" style="font-size:12.2px;fill:#243b53;font-family:Consolas,'Cascadia Mono',monospace">- cipherB : CipherB</text>
+<line x1="110" y1="244" x2="450" y2="244" stroke="#7ba7dd" stroke-width="1.6"/>
+<text x="121" y="258" text-anchor="start" style="font-size:12.2px;fill:#243b53;font-family:Consolas,'Cascadia Mono',monospace">+ setCipherA(a : CipherA) : void</text>
+<text x="121" y="278" text-anchor="start" style="font-size:12.2px;fill:#243b53;font-family:Consolas,'Cascadia Mono',monospace">+ setCipherB(b : CipherB) : void</text>
+<text x="121" y="298" text-anchor="start" style="font-size:12.2px;fill:#243b53;font-family:Consolas,'Cascadia Mono',monospace">+ encrypt(plainText) : void</text>
+<rect x="50" y="410" width="210" height="54" rx="5" fill="#fff" stroke="#7ba7dd" stroke-width="1.6"/>
+<path d="M50,416 L50,415 L55,410 L255,410 Q260,415 260,416 L260,444 L50,444 Z" fill="#e8effb" stroke="#7ba7dd" stroke-width="1.6"/>
+<text x="155" y="429" text-anchor="middle" style="font-size:15.5px;fill:#17334f;font-weight:600">CipherA</text>
+<text x="61" y="458" text-anchor="start" style="font-size:12.2px;font-style:italic;fill:#3f5d7d;font-family:Consolas,'Cascadia Mono',monospace">+ encrypt(s) : String</text>
+<rect x="320" y="410" width="210" height="54" rx="5" fill="#fff" stroke="#7ba7dd" stroke-width="1.6"/>
+<path d="M320,416 L320,415 L325,410 L525,410 Q530,415 530,416 L530,444 L320,444 Z" fill="#e8effb" stroke="#7ba7dd" stroke-width="1.6"/>
+<text x="425" y="429" text-anchor="middle" style="font-size:15.5px;fill:#17334f;font-weight:600">CipherB</text>
+<text x="331" y="458" text-anchor="start" style="font-size:12.2px;font-style:italic;fill:#3f5d7d;font-family:Consolas,'Cascadia Mono',monospace">+ encrypt(s) : String</text>
+<path d="M290,110 L290,170" fill="none" stroke="#8a94a6" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<path d="M155,304 L155,410" fill="none" stroke="#8a94a6" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<path d="M425,304 L425,410" fill="none" stroke="#8a94a6" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#open)"/>
+</g></svg></body></html>

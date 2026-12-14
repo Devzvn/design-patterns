@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:860px;height:420px;overflow:hidden;background:#fff;
+       font-family:'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif;color:#1f2328}
+  .canvas{position:relative;width:860px;height:420px}
+  svg.lines{position:absolute;inset:0;width:860px;height:420px}
+  .fixed{position:absolute;left:60px;top:80px;width:290px;height:208px;
+         border:2px dashed #93b4e0;border-radius:12px;background:#f4f8ff;
+         display:flex;flex-direction:column;justify-content:center}
+  .step{display:flex;align-items:center;gap:14px;height:56px;padding-left:30px}
+  .num{width:26px;height:26px;border-radius:50%;background:#2f6fd0;color:#fff;
+       font-size:13px;line-height:26px;text-align:center;flex:0 0 auto}
+  .stxt{font-size:17px;color:#1b3a5c;letter-spacing:.5px}
+  .card{position:absolute;left:550px;width:268px;height:108px;background:#fff;
+        border:1.5px solid #f0b27a;border-radius:10px;padding:12px 16px;
+        box-shadow:0 1px 2px rgba(15,23,42,.06)}
+  .ct{font-size:16px;color:#9a3412;font-weight:600;letter-spacing:.5px}
+  .cs{font-size:12.5px;color:#78716c;margin-top:6px}
+  .price{font-size:12.5px;color:#c2410c;margin-top:4px}
+  .lab{position:absolute;font-size:12.5px;letter-spacing:.4px;white-space:nowrap}
+  .note{position:absolute;left:0;top:366px;width:860px;text-align:center;
+        font-size:14px;color:#475569}
+  .note b{color:#2f6fd0;font-weight:600}
+  .note i{color:#c2410c;font-style:normal}
+</style></head>
+<body><div class="canvas">
+<svg class="lines" id="svg"></svg>
+
+<div class="fixed" id="flow">
+  <div class="step"><div class="num">1</div><div class="stxt">点单</div></div>
+  <div class="step"><div class="num">2</div><div class="stxt">吃东西</div></div>
+  <div class="step"><div class="num">3</div><div class="stxt">买单</div></div>
+</div>
+
+<div class="card" id="c1" style="top:66px">
+  <div class="ct">吃面条</div>
+  <div class="cs">内容不同：一碗面、一个人</div>
+  <div class="price">15 元</div>
+</div>
+<div class="card" id="c2" style="top:226px">
+  <div class="ct">吃满汉全席</div>
+  <div class="cs">内容不同：一桌菜、一屋子人</div>
+  <div class="price">8000 元</div>
+</div>
+
+<div class="lab" id="l1" style="left:60px;color:#2f6fd0">不变的：流程</div>
+<div class="lab" id="l2" style="left:550px;color:#c2410c">变化的：内容</div>
+
+<div class="note">固定流程只写一份（<b>父类</b>），把「具体怎么吃」留给子类 —— 这就是模板方法模式</div>
+</div>
+
+<script>
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.getElementById('svg');
+  const r=id=>document.getElementById(id).getBoundingClientRect();
+  const defs=document.createElementNS(NS,'defs');
+  defs.innerHTML='<marker id="ar" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto">'
+    +'<path d="M0,1 L10,5.5 L0,10" fill="none" stroke="#b6bfcc" stroke-width="1.5"/></marker>';
+  svg.appendChild(defs);
+  const f=r('flow'), c1=r('c1'), c2=r('c2');
+  function curve(x1,y1,x2,y2){
+    const d=document.createElementNS(NS,'path');
+    const mx=(x1+x2)/2;
+    d.setAttribute('d',`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+    d.setAttribute('fill','none');
+    d.setAttribute('stroke','#c3cbd8');
+    d.setAttribute('stroke-width','1.5');
+    d.setAttribute('stroke-dasharray','5 4');
+    d.setAttribute('marker-end','url(#ar)');
+    svg.appendChild(d);
+  }
+  curve(f.right+2, f.top+f.height*0.30, c1.left-3, c1.top+c1.height/2);
+  curve(f.right+2, f.bottom-f.height*0.30, c2.left-3, c2.top+c2.height/2);
+  // 标签贴在各自对象上方
+  const l1=document.getElementById('l1'), l2=document.getElementById('l2');
+  l1.style.top=(f.top-28)+'px';
+  l2.style.top=(c1.top-28)+'px';
+})();
+</script>
+</body></html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:860px;height:470px;overflow:hidden;background:#fff;
+       font-family:'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif;color:#1f2328}
+  .canvas{position:relative;width:860px;height:470px}
+  svg.lines{position:absolute;inset:0;width:860px;height:470px;z-index:5}
+  .cls{position:absolute;background:#fff;border:1.6px solid #7ba7dd;border-radius:5px;
+       box-shadow:0 1px 3px rgba(15,23,42,.07);overflow:hidden;z-index:2}
+  .hd{background:#e8effb;padding:8px 10px 9px;text-align:center;border-bottom:1.6px solid #7ba7dd}
+  .hd .st{display:block;font-size:10.5px;color:#587ea8;letter-spacing:1px;margin-bottom:2px}
+  .hd .nm{font-size:16px;font-weight:600;color:#17334f}
+  .hd .nm.it{font-style:italic}
+  .sec{border-top:1.6px solid #7ba7dd}
+  .op{display:flex;justify-content:space-between;align-items:center;gap:8px;
+      padding:4.5px 11px;font-family:Consolas,'Cascadia Mono',monospace;font-size:12.5px;
+      color:#243b53;white-space:nowrap}
+  .op.it{font-style:italic;color:#3f5d7d}
+  .pill{font-family:'Microsoft YaHei UI',sans-serif;font-size:9.5px;line-height:1;padding:3px 5px;
+        border-radius:3px;letter-spacing:.3px;flex:0 0 auto}
+  .p-abs{background:#eae4f6;color:#6b46c1}
+  .p-final{background:#fde8d7;color:#b45309}
+  .p-def{background:#e4f0e8;color:#2f7d51}
+  .p-static{background:#fde8d7;color:#b45309}
+  .p-new{background:#fde2e1;color:#b91c1c}
+  .lab{position:absolute;font-size:12px;color:#64748b;white-space:nowrap;z-index:3}
+  .elabel{position:absolute;font-size:11.5px;color:#5b6472;white-space:nowrap;z-index:3;
+          background:#fff;padding:1px 4px;border-radius:3px}
+  .legend{position:absolute;font-size:11.5px;color:#64748b;line-height:1.95}
+  .legend .k{display:inline-block;width:32px;vertical-align:middle}
+  .panel{position:absolute;border-radius:10px;z-index:1}
+  .ptitle{position:absolute;font-size:13.5px;font-weight:600;letter-spacing:.4px;z-index:3}
+  .card{position:absolute;background:#fff;border:1.4px solid #d5dde8;border-radius:8px;
+        padding:9px 12px;box-shadow:0 1px 2px rgba(15,23,42,.05);z-index:2}
+  .card .ct{font-size:12.5px;font-weight:600;color:#17334f;margin-bottom:6px;letter-spacing:.3px}
+  .card .cl{font-family:Consolas,'Cascadia Mono',monospace;font-size:11.5px;color:#334155;
+            line-height:1.62;white-space:nowrap}
+  .card .cl.cm{color:#8a94a6}
+  .note{position:absolute;text-align:center;font-size:13px;color:#475569;z-index:2}
+  .note b{color:#2f6fd0;font-weight:600}
+  .note i{color:#c2410c;font-style:normal}
+  .badge{position:absolute;font-size:11px;line-height:1;padding:4px 7px;border-radius:4px;
+         z-index:4;white-space:nowrap;letter-spacing:.3px}
+  .b-red{background:#fde2e1;color:#b91c1c}
+  .b-green{background:#e4f0e8;color:#2f7d51}
+  .grid{position:absolute;z-index:2}
+  .cell{position:absolute;background:#f7fafc;border:1.4px solid #cdd9e6;border-radius:5px;
+        display:flex;align-items:center;justify-content:center;font-size:12.5px;color:#243b53;
+        z-index:2}
+  .cell b{font-weight:600;color:#17334f}
+  .rlab{position:absolute;display:flex;align-items:center;justify-content:center;
+        font-size:13px;color:#1b3a5c;z-index:2;text-align:center;line-height:1.5}
+  .clab{position:absolute;display:flex;align-items:center;justify-content:center;
+        font-size:13px;font-weight:600;color:#1b3a5c;z-index:2;background:#e8effb;
+        border:1.4px solid #7ba7dd;border-radius:5px}
+</style></head><body><div class="canvas"><svg class="lines" id="svg"></svg><div class="ptitle" style="left:372px;top:24px;color:#c2410c">一列 = 一个产品族（同品牌成套）</div><div class="clab" style="left:350px;top:56px;width:160px;height:34px;">海尔族</div><div class="clab" style="left:522px;top:56px;width:160px;height:34px;">TCL 族</div><div class="rlab" style="left:186px;top:100px;width:150px;height:64px">电视机</div><div class="rlab" style="left:186px;top:174px;width:150px;height:64px">空调</div><div class="cell" style="left:350px;top:100px;width:160px;height:64px;">海尔电视</div><div class="cell" style="left:522px;top:100px;width:160px;height:64px;">TCL 电视</div><div class="cell" style="left:350px;top:174px;width:160px;height:64px;">海尔空调</div><div class="cell" style="left:522px;top:174px;width:160px;height:64px;">TCL 空调</div><div class="panel" style="left:344px;top:92px;width:172px;height:152px;background:rgba(194,65,12,0);border:1.5px dashed #e08a4e"></div><div class="panel" style="left:344px;top:92px;width:344px;height:78px;background:rgba(47,111,208,0);border:1.5px dashed #6f9fd8"></div><div class="lab" style="left:694px;top:118px">一行 = 一个产品等级结构</div><div class="note" style="left:40px;top:250px;width:780px;">抽象工厂一次交付<b>一整列</b>；工厂方法一次只交付<i>一个格子</i>——两个格子是否同族，得客户端自己盯着</div><div class="card" id="ca" style="left:40px;top:300px;width:376px;height:108px;"><div class="ct">用工厂方法：要选两次工厂，就可能选错</div><div class="cl ">Television tv = new HaierTvFactory().produce();</div><div class="cl ">AirConditioner ac = new TclAcFactory().produce();</div><div class="cl cm">// 编译通过，插上电才发现遥控器对不上</div></div><div class="card" id="cb" style="left:444px;top:300px;width:376px;height:108px;"><div class="ct">用抽象工厂：选一次，整族配套</div><div class="cl ">EFactory f = new HaierFactory();   // 只选这一次</div><div class="cl ">Television tv   = f.produceTelevision();</div><div class="cl ">AirConditioner ac = f.produceAirConditioner();</div></div><div class="note" style="left:40px;top:424px;width:780px;">同一列 = 同一品牌：电视和空调要能互相认；同一行 = 同一品类：接口一样、实现不同</div></div>
+<script>
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.getElementById('svg');
+  const defs=document.createElementNS(NS,'defs');
+  defs.innerHTML=
+    '<marker id="tri" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto">'
+    +'<path d="M1,1 L13,7 L1,13 z" fill="#fff" stroke="#3b6fb6" stroke-width="1.6"/></marker>'
+    +'<marker id="open" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">'
+    +'<path d="M0.5,1 L11,6 L0.5,11" fill="none" stroke="#8a94a6" stroke-width="1.5"/></marker>'
+    +'<marker id="openb" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">'
+    +'<path d="M0.5,1 L11,6 L0.5,11" fill="none" stroke="#3b6fb6" stroke-width="1.5"/></marker>';
+  svg.appendChild(defs);
+
+  const el=id=>document.getElementById(id);
+  function anchor(id,spec){
+    const r=el(id).getBoundingClientRect();
+    const p=spec.split('@'); const side=p[0]; const f=p.length>1?parseFloat(p[1]):0.5;
+    if(side==='top')    return {x:r.left+r.width*f, y:r.top-1};
+    if(side==='bottom') return {x:r.left+r.width*f, y:r.bottom+1};
+    if(side==='left')   return {x:r.left-1,        y:r.top+r.height*f};
+    return {x:r.right+1, y:r.top+r.height*f};
+  }
+  function draw(d,kind,lw){
+    const p=document.createElementNS(NS,'path');
+    p.setAttribute('d',d); p.setAttribute('fill','none');
+    const gen = kind==='gen'||kind==='impl';
+    p.setAttribute('stroke', gen?'#3b6fb6':'#8a94a6');
+    p.setAttribute('stroke-width', lw||1.6);
+    if(kind==='impl'||kind==='dep'||kind==='create') p.setAttribute('stroke-dasharray','6 4');
+    p.setAttribute('marker-end', gen?'url(#tri)':'url(#open)');
+    svg.appendChild(p);
+    return p;
+  }
+  const ARROWS=[];
+  ARROWS.forEach(function(a){
+    if(a.t==='fan'){
+      const s=anchor(a.from,a.fs||'bottom@0.5');
+      const ts=a.to.map(function(t){return anchor(t,a.ts||'top@0.5');});
+      const midY=(a.midY!==undefined)?a.midY:Math.min.apply(null,ts.map(x=>x.y))-34;
+      const xs=ts.map(x=>x.x);
+      const x1=Math.min.apply(null,xs.concat([s.x])), x2=Math.max.apply(null,xs.concat([s.x]));
+      draw('M'+s.x+','+s.y+' L'+s.x+','+midY, 'dep');
+      draw('M'+x1+','+midY+' L'+x2+','+midY, 'dep');
+      ts.forEach(function(t){ draw('M'+t.x+','+midY+' L'+t.x+','+t.y, a.kind||'create'); });
+    } else {
+      const s=anchor(a.from,a.fs||'bottom@0.5'), t=anchor(a.to,a.ts||'top@0.5');
+      if(a.bend){
+        const mx=(s.x+t.x)/2, my=(s.y+t.y)/2;
+        const dx=t.x-s.x, dy=t.y-s.y, len=Math.hypot(dx,dy)||1;
+        const cx=mx - dy/len*a.bend, cy=my + dx/len*a.bend;
+        draw('M'+s.x+','+s.y+' Q'+cx+','+cy+' '+t.x+','+t.y, a.kind||'dep', a.lw);
+      } else {
+        draw('M'+s.x+','+s.y+' L'+t.x+','+t.y, a.kind||'dep', a.lw);
+      }
+    }
+  });
+  (window.LABELS||[]).forEach(function(l){});
+})();
+</script>
+</body></html>

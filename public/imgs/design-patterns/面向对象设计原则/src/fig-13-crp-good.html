@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff}</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="290" viewBox="0 0 880 290">
+  <defs>
+    <marker id="diamond" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M1,7 L7,2 L13,7 L7,12 Z" fill="#fff" stroke="#4a6785" stroke-width="1.4"/>
+    </marker>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#8ba3c4" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="880" height="290" fill="#fff"/>
+  <g font-family="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif">
+    <text x="24" y="26" text-anchor="start" style="font-size:13.5px;fill:#1b3a5c;font-weight:600">重构后：DAO 聚合 DBUtil（黑箱复用）</text>
+
+    <!-- DBUtil -->
+    <rect x="330" y="54" width="220" height="52" rx="6" fill="#f4f8ff" stroke="#7ba7dd" stroke-width="1.8" filter="url(#sh)"/>
+    <text x="440" y="72" text-anchor="middle" style="font-size:15.5px;fill:#17334f;font-weight:600">DBUtil</text>
+    <line x1="330" y1="80" x2="550" y2="80" stroke="#7ba7dd" stroke-width="1.4"/>
+    <text x="340" y="99" text-anchor="start" style="font-size:12.2px;fill:#243b53;font-family:Consolas,'Cascadia Mono',monospace">+ getConnection() : String</text>
+
+    <!-- StudentDAO -->
+    <rect x="90" y="176" width="280" height="92" rx="6" fill="#f4f8ff" stroke="#7ba7dd" stroke-width="1.8" filter="url(#sh)"/>
+    <text x="230" y="194" text-anchor="middle" style="font-size:15.5px;fill:#17334f;font-weight:600">StudentDAO</text>
+    <line x1="90" y1="202" x2="370" y2="202" stroke="#7ba7dd" stroke-width="1.4"/>
+    <text x="100" y="220" text-anchor="start" style="font-size:12.2px;fill:#243b53;font-family:Consolas,'Cascadia Mono',monospace">- dBOperator : DBUtil</text>
+    <line x1="90" y1="228" x2="370" y2="228" stroke="#7ba7dd" stroke-width="1.4"/>
+    <text x="100" y="243" text-anchor="start" style="font-size:12.2px;fill:#243b53;font-family:Consolas,'Cascadia Mono',monospace">+ setDBOperator(db : DBUtil) : void</text>
+    <text x="100" y="261" text-anchor="start" style="font-size:12.2px;fill:#243b53;font-family:Consolas,'Cascadia Mono',monospace">+ findStudentById(id) : void</text>
+
+    <!-- TeacherDAO -->
+    <rect x="520" y="176" width="280" height="92" rx="6" fill="#f4f8ff" stroke="#7ba7dd" stroke-width="1.8" filter="url(#sh)"/>
+    <text x="660" y="194" text-anchor="middle" style="font-size:15.5px;fill:#17334f;font-weight:600">TeacherDAO</text>
+    <line x1="520" y1="202" x2="800" y2="202" stroke="#7ba7dd" stroke-width="1.4"/>
+    <text x="530" y="220" text-anchor="start" style="font-size:12.2px;fill:#243b53;font-family:Consolas,'Cascadia Mono',monospace">- dBOperator : DBUtil</text>
+    <line x1="520" y1="228" x2="800" y2="228" stroke="#7ba7dd" stroke-width="1.4"/>
+    <text x="530" y="243" text-anchor="start" style="font-size:12.2px;fill:#243b53;font-family:Consolas,'Cascadia Mono',monospace">+ setDBOperator(db : DBUtil) : void</text>
+    <text x="530" y="261" text-anchor="start" style="font-size:12.2px;fill:#243b53;font-family:Consolas,'Cascadia Mono',monospace">+ findTeacherById(id) : void</text>
+
+    <!-- 正交聚合连线：菱形画在 DAO 端（整体聚合），横平竖直 -->
+    <path d="M230,176 L311,176 L311,106 L392,106" fill="none" stroke="#4a6785" stroke-width="1.6" marker-end="url(#diamond)"/>
+    <path d="M660,176 L580,176 L580,106 L500,106" fill="none" stroke="#4a6785" stroke-width="1.6" marker-end="url(#diamond)"/>
+  </g>
+</svg>
+</body></html>
